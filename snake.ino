@@ -54,7 +54,10 @@ void setup() {
 }
 
 void loop() {
-  delay(300);
+  for (int i = 0; i < 420; ++i) {
+    refresh_screen();
+  }
+  delay(42);
   if (!move_snake(read_sensors())) {
     switch(cur_dir)
     {
@@ -218,6 +221,13 @@ void blink(int x, int y)
 
   
 }*/
+
+void write_new_screen(int delay_write, int x, int y) {
+  for (int i = 0; i < 20; ++i) {
+    refresh_screen();
+  }
+  pixels[x][y] = LOW;
+}
 
 void refresh_screen() {
   // iterate over the rows (anodes):
